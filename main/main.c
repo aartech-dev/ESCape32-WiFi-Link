@@ -483,6 +483,7 @@ static esp_err_t wshandler(httpd_req_t *req) {
 				}
 				for (; pos < len; pos += 1024, ofs += 1024, ++idx) {
 					notify(req, "_status", idx * 100 / cnt);
+					sendval(CMD_WRITE);
 					sendval(ofs >> 10);
 					senddata(buf + pos, min(len - pos, 1024));
 					if ((res = recvval())) goto error;
